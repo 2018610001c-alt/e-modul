@@ -1,0 +1,9 @@
+{
+  "name": "E-Modul Literasi Digital Guru Seni Tari",
+  "short_name": "E-Modul Seni Tari",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#9a5b35",
+  "lang": "id"
+}

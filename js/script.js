@@ -252,7 +252,7 @@
     }
     const saved = projectForm(projectId);
     const done = isHttpUrl(saved.hasil || '');
-    const artwork = projectId === 'proyek1' ? 'assets/' : projectId === 'proyek2' ? 'assets/' : 'assets/';
+    const artwork = projectId === 'proyek1' ? 'assets/1.png' : projectId === 'proyek2' ? 'assets/2.png' : 'assets/3.png';
     return pageHeader('PROYEK PEMBELAJARAN', project.title, project.description) +
       `<div class="project-intro panel"><div><div class="eyebrow">KETERKAITAN DIGCOMPEDU</div><h2>${esc(project.digcompedu)}</h2><p>${esc(project.description)}</p><h3>Produk yang dihasilkan</h3><p>${esc(project.product)}</p><div class="chips"><span>Berbasis Proyek</span><span>Canva atau aplikasi sesuai kebutuhan</span><span>${done ? 'Tautan hasil tersimpan' : 'Menunggu hasil proyek'}</span></div></div><div class="project-image"><img src="${artwork}" alt="Ilustrasi proyek ${projectId.slice(-1)}"></div></div>` +
       `<section class="panel"><div class="eyebrow">TAHAPAN PENGERJAAN</div><h2>Langkah Kerja ${projectId.slice(-1)}</h2>${numberedSteps(project.steps)}</section>` +

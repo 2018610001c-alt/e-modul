@@ -1,7 +1,3 @@
-/*
- * Konten disusun mengikuti Dokumen dari TARAKHAN20(2).pdf (34 halaman).
- * Kunci jawaban digunakan hanya oleh mesin penilaian; tidak ditampilkan pada halaman peserta.
- */
 window.EMODUL = {
   title: "E-Modul Literasi Digital Guru Seni Tari",
   subtitle: "E-Modul Berbasis Proyek untuk Meningkatkan Literasi Digital Guru Seni Tari SMP di Kabupaten Padang Pariaman",

@@ -692,7 +692,7 @@ function tariContextBlock(unitId) {
 
   pages.referensi = () => pageHeader('INFORMASI', 'Referensi dan Profil Pengembang', 'Sumber rujukan dan identitas pengembang.') +
     `<section class="panel"><h2>Referensi</h2><ol class="reference-list">${DATA.references.map(ref => `<li>${esc(ref)}</li>`).join('')}</ol></section>
-    <section class="panel developer-card"><div class="developer-logo developer-photo-placeholder"><img src="assets/foto.png" alt="Placeholder foto profil pengembang"></div><div><div class="eyebrow">PROFIL PENGEMBANG</div><h2>${esc(DATA.author)}</h2><p>Mahasiswa Program Studi Pendidikan Guru Vokasi, Fakultas Pascasarjana, Universitas PGRI Sumatera Barat.</p><p>E-modul ini dikembangkan sebagai bagian dari penelitian tentang peningkatan literasi digital guru Seni Tari SMP di Kabupaten Padang Pariaman.</p></div></section>`;
+    <section class="panel developer-card"><div class="developer-logo developer-photo-placeholder"><img src="assets/foto.jpg" alt="Placeholder foto profil pengembang"></div><div><div class="eyebrow">PROFIL PENGEMBANG</div><h2>${esc(DATA.author)}</h2><p>Mahasiswa Program Studi Pendidikan Guru Vokasi, Fakultas Pascasarjana, Universitas PGRI Sumatera Barat.</p><p>E-modul ini dikembangkan sebagai bagian dari penelitian tentang peningkatan literasi digital guru Seni Tari SMP di Kabupaten Padang Pariaman.</p></div></section>`;
 
   pages.glosarium = () => pageHeader('ISTILAH', 'Glosarium', 'Istilah yang digunakan dalam materi literasi digital dan pembelajaran Seni Tari.') +
     `<div class="glossary">${DATA.glossary.map(([term, meaning]) => `<article class="term"><strong>${esc(term)}</strong><p>${esc(meaning)}</p></article>`).join('')}</div>`;

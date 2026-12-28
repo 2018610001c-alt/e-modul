@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel Rekap Guru · E-Modul Seni Tari</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css?v=20261228-r6">
+<style>
+
+:root{--admin-ink:#2b2926;--admin-muted:#625c55;--admin-line:#e8e1d8;--admin-paper:#fff;--admin-warm:#f7f3ee;--admin-accent:#9a5b35;}
+body.admin-page{min-height:100vh;background:#f5f2ed;color:var(--admin-ink);font-size:14px;}
+.admin-shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;}
+.admin-sidebar{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;width:250px;height:100vh;min-width:0;overflow-y:auto;padding:22px 15px;background:#302923;color:#fff;z-index:20;}
+.admin-brand{display:flex;align-items:center;gap:11px;min-width:0;padding:5px 5px 20px;border-bottom:1px solid rgba(255,255,255,.14);}
+.admin-brand img{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:contain;background:#fff;border-radius:10px;padding:2px;}
+.admin-brand div{min-width:0;}.admin-brand strong{display:block;font-size:15px;line-height:1.25;}.admin-brand small{display:block;margin-top:3px;color:#ded2c8;font-size:11px;line-height:1.4;}
+.admin-sidebar nav{display:grid;grid-template-columns:1fr;gap:7px;width:100%;margin-top:20px;padding:0;}
+.admin-sidebar nav a{display:flex;align-items:center;gap:9px;min-width:0;padding:12px 11px;border-radius:10px;color:#f7eee7;text-decoration:none;font-size:12px;line-height:1.45;}
+.admin-sidebar nav a span{min-width:0;}.admin-sidebar nav a.active,.admin-sidebar nav a:hover{background:rgba(255,255,255,.14);color:#fff;}
+.admin-main{min-width:0;width:100%;padding:30px clamp(16px,3vw,42px) 48px;}
+.admin-main>.admin-head{max-width:1500px;margin:0 0 22px;}
+.admin-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;}
+.admin-head h1{margin:5px 0 8px;font:700 31px/1.2 "Playfair Display",Georgia,serif;}
+.admin-head .muted{max-width:760px;margin:0;color:var(--admin-muted);font-size:13px;line-height:1.6;}
+.admin-main>.panel,.admin-main>section.panel{max-width:1500px;margin:0 0 20px;padding:20px;background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:16px;box-shadow:0 8px 24px rgba(55,40,25,.04);}
+.admin-main .panel h2{font-size:22px;}.admin-main .muted{color:var(--admin-muted);font-size:13px;line-height:1.6;}
+.admin-main .error,.login-admin .error{padding:11px 13px;border-radius:9px;background:#fff0ef;color:#8e2925;font-size:13px;}
+.admin-main .notice{padding:12px 14px;border:1px solid #cfe5d5;border-radius:10px;background:#f0f8f2;color:#205b39;font-size:13px;line-height:1.55;}
+.admin-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:16px 18px!important;}
+.admin-overview strong{display:block;font-size:14px;}.admin-overview .overview-note{margin-top:3px;color:var(--admin-muted);font-size:12px;}
+.admin-overview-count{display:flex;align-items:baseline;gap:7px;white-space:nowrap;}.admin-overview-count b{font-size:26px;color:#75452c;}
+.teacher-list{display:grid;gap:18px;max-width:1500px;}
+.teacher-card{min-width:0;padding:20px;background:#fff;border:1px solid var(--admin-line);border-radius:16px;box-shadow:0 8px 24px rgba(55,40,25,.04);}
+.teacher-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:15px;border-bottom:1px solid #eee8e0;}
+.teacher-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;}
+.btn-reset-data{border:1px solid #d7a69f!important;background:#fff8f7!important;color:#8f342d!important;padding:8px 11px!important;font-size:11px!important;}
+.btn-reset-data:hover{background:#fcecea!important;border-color:#bd7770!important;}
+.reset-dialog{width:min(470px,calc(100vw - 32px));border:1px solid #e6d8d4;border-radius:18px;padding:25px;background:#fff;color:var(--admin-ink);box-shadow:0 24px 80px rgba(22,16,12,.25);}
+.reset-dialog::backdrop{background:rgba(31,24,19,.58);backdrop-filter:blur(2px);}
+.reset-dialog-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff0ed;color:#a23c32;font-size:23px;font-weight:850;margin-bottom:13px;}
+.reset-dialog h2{margin:0 0 8px;font-size:20px;line-height:1.3;color:#342d28;}
+.reset-dialog p{margin:0 0 10px;font-size:13px;line-height:1.65;color:#5f574f;}
+.reset-dialog .reset-dialog-warning{padding:11px 12px;border:1px solid #f0d5cf;border-radius:10px;background:#fff8f6;color:#8b3b32;font-size:12px;}
+.reset-dialog form{margin-top:18px;}
+.reset-dialog-actions{display:flex;justify-content:flex-end;gap:9px;}
+.btn-reset-confirm{border:1px solid #9c342c!important;background:#a83c33!important;color:#fff!important;}
+.btn-reset-confirm:hover{background:#8f3028!important;}
+.btn-reset-confirm:disabled{opacity:.65;cursor:wait;}
+@media(max-width:640px){.teacher-card-actions{width:100%;justify-content:space-between;}.teacher-card-head{gap:10px;}.reset-dialog{padding:20px;}.reset-dialog-actions{flex-direction:column-reverse;}.reset-dialog-actions .btn{width:100%;justify-content:center;}}
+.teacher-identity{display:flex;align-items:center;gap:12px;min-width:0;}
+.teacher-code{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:13px;background:#f1e6dc;color:#684127;font-size:15px;font-weight:800;}
+.teacher-identity h2{margin:0 0 4px;font-size:19px;line-height:1.3;color:#2f2b27;}.teacher-identity p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.5;}
+.teacher-state{flex:0 0 auto;max-width:220px;padding:7px 10px;border-radius:999px;background:#f1f0ed;color:#5e5851;font-size:11px;font-weight:700;line-height:1.4;text-align:center;}
+.teacher-state.has-data{background:#eaf4ed;color:#255e3d;}.teacher-state.admin-only{background:#fbf1df;color:#80551b;}.teacher-state.empty{background:#f8e9e7;color:#8e302c;}
+.teacher-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0;}
+.metric-card{min-width:0;padding:11px 13px;border:1px solid #eee7df;border-radius:11px;background:#fcfaf7;}
+.metric-card span{display:block;color:var(--admin-muted);font-size:11px;line-height:1.45;}.metric-card strong{display:block;margin-top:3px;color:#37312b;font-size:18px;line-height:1.3;}
+.quiz-score-panel{margin:0 0 15px;padding:13px 14px;border:1px solid #eee7df;border-radius:12px;background:#fff;}
+.quiz-score-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;}.quiz-score-head h3{margin:0;color:#39332d;font-size:14px;line-height:1.4;}.quiz-score-head span{color:var(--admin-muted);font-size:11px;line-height:1.45;}
+.quiz-score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.quiz-score-item{min-width:0;padding:10px 11px;border:1px solid #eee8e0;border-radius:9px;background:#fcfaf8;}
+.quiz-score-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;color:#603d28;font-size:12px;font-weight:800;}
+.quiz-score-status{color:#6c6258;font-size:10px;font-weight:700;white-space:nowrap;}.quiz-score-status.passed{color:#286143;}
+.quiz-score-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.quiz-score-values div{min-width:0;color:var(--admin-muted);font-size:10px;line-height:1.4;}.quiz-score-values strong{display:block;margin-top:2px;color:#37312b;font-size:16px;line-height:1.3;}
+.quiz-score-empty{margin:0;color:#82796f;font-size:11px;font-style:italic;line-height:1.5;}
+.quiz-review-group{margin-top:10px;border:1px solid #eee8e0;border-radius:9px;background:#fcfaf8;overflow:hidden;}
+.quiz-review-group>summary{cursor:pointer;padding:10px 12px;color:#70452d;font-size:12px;font-weight:750;line-height:1.45;}
+.quiz-review-group[open]>summary{border-bottom:1px solid #eee8e0;}
+.quiz-review-body{padding:5px 11px 11px;}
+.quiz-review-question{margin:9px 0;padding:10px 11px;border:1px solid #eee8e0;border-radius:8px;background:#fff;}
+.quiz-review-question>strong{display:block;color:#39342e;font-size:12px;line-height:1.55;}
+.quiz-review-options{margin:7px 0 0;padding-left:25px;}
+.quiz-review-options li{margin:5px 0;padding:4px 7px;color:#514b44;font-size:11px;line-height:1.5;border-radius:6px;}
+.quiz-review-options li.is-correct{background:#edf5ef;color:#285d3d;}
+.quiz-review-options li.is-selected{outline:1px solid #c28a54;}
+.quiz-review-option-meta{display:inline-block;margin-left:5px;color:#79502e;font-size:10px;font-weight:800;}
+.quiz-review-note{margin:8px 0 2px;color:#82796f;font-size:11px;line-height:1.55;}
+
+.teacher-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;}
+.admin-info-card{min-width:0;padding:14px;border:1px solid #eee7df;border-radius:12px;background:#fff;}
+.admin-info-card h3{margin:0 0 9px;color:#39332d;font-size:14px;line-height:1.4;}
+.admin-info-card details{min-width:0;margin:7px 0 0;border:1px solid #eee8e0;border-radius:9px;background:#fcfaf8;}
+.admin-info-card details>summary{cursor:pointer;padding:10px 12px;color:#70452d;font-size:13px;font-weight:750;line-height:1.45;}
+.admin-info-card details[open]>summary{border-bottom:1px solid #eee8e0;}
+.detail-body{padding:4px 11px 10px;min-width:0;}
+.response-item{margin:9px 0;padding:10px 11px;border:1px solid #eee8e0;border-radius:8px;background:#fff;}
+.response-item strong{display:block;color:#39342e;font-size:13px;line-height:1.5;}
+.response-item p{margin:6px 0 0;color:#34302c;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65;}
+.response-empty{color:#82796f!important;font-style:italic;}
+.project-link-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0ebe5;font-size:13px;line-height:1.5;}
+.project-link-row:last-child{border-bottom:0;}.project-link-row a{color:#804b2b;font-weight:750;}
+.project-link-row span{color:var(--admin-muted);}
+.assessment-area{margin-top:17px;padding:16px;border:1px solid #e8dfd5;border-radius:13px;background:#fcfaf7;}
+.assessment-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:9px;}.assessment-head h3{margin:0;color:#352f29;font-size:16px;}.assessment-head p{margin:3px 0 0;max-width:650px;color:var(--admin-muted);font-size:12px;line-height:1.5;}
+.score-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start;}
+.score-project{min-width:0;border:1px solid #e6ddd2;border-radius:11px;background:#fff;overflow:hidden;}
+.score-project>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 13px;color:#603d28;font-size:13px;font-weight:800;line-height:1.45;background:#f7f1eb;}
+.score-project>summary span{color:#685e54;font-size:11px;font-weight:650;}
+.score-project[open]>summary{border-bottom:1px solid #e9e1d8;}
+.score-editor{width:100%;min-width:0;margin:0;padding:13px;}
+.score-editor h4{margin:0 0 10px;font-size:14px;color:#38322c;}
+.score-grid{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:9px 10px;align-items:center;}
+.score-grid label{color:#403a34;font-size:12px;line-height:1.45;}
+.score-grid select,.score-editor textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #d8cec2;border-radius:8px;background:#fff;color:#292520;font:inherit;font-size:13px;}
+.score-editor textarea{margin-top:6px;min-height:75px;resize:vertical;line-height:1.55;}
+.score-editor .field-label{display:block;margin:14px 0 5px;color:#403a34;font-size:12px;font-weight:750;}
+.score-current{margin:10px 0 0;color:#514940;font-size:12px;line-height:1.5;}
+.score-editor button{width:100%;margin-top:10px;justify-content:center;}
+.account-panel{max-width:740px!important;margin:0!important;padding:25px!important;}.account-panel form{max-width:560px;width:100%;}
+.account-panel .field-label{display:block;margin:16px 0 6px;font-size:13px;font-weight:700;}.account-panel .form-control,.login-admin .form-control{width:100%;}.account-panel .btn{margin-top:14px;}
+.admin-login-card .field-label{display:block;margin:14px 0 6px;color:#494139;font-size:12px;font-weight:700;line-height:1.6;}
+.admin-login-card .form-control{display:block;width:100%;border:1px solid #dcd2c7;border-radius:10px;padding:11px 12px;background:#fff;color:#24221f;font:12px/1.6 Inter,system-ui,sans-serif;outline:none;}
+.admin-login-card .form-control:focus{border-color:#9a5b35;box-shadow:0 0 0 3px rgba(154,91,53,.12);}
+.admin-login-card .admin-login-error{padding:10px 12px;border-radius:9px;background:#fff0ef;color:#8e2925!important;font-size:12px!important;text-align:left!important;}
+.admin-login-card .login-submit{width:100%;justify-content:center;margin-top:14px;}
+.teacher-filter-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px;padding:15px 18px;}
+.teacher-filter-copy{min-width:0;}.teacher-filter-copy strong{display:block;color:#39332d;font-size:14px;}.teacher-filter-copy p{margin:4px 0 0;color:var(--admin-muted);font-size:12px;line-height:1.5;}
+.teacher-filter-form{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:min(100%,340px);margin-left:auto;}.teacher-filter-form label{flex:0 0 auto;color:#494139;font-size:12px;font-weight:750;}
+.teacher-filter-form select{width:145px;min-width:0;padding:9px 11px;border:1px solid #d8cec2;border-radius:9px;background:#fff;color:#292520;font:inherit;font-size:13px;}
+.login-access-teacher{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;margin:9px 0 0 auto;padding:4px 2px;border:0;background:transparent;color:#806047;text-decoration:none;font-size:10px;font-weight:650;line-height:1.3;transition:color .15s ease;}
+.login-access-teacher:hover{color:#57351f;text-decoration:underline;}
+.admin-login-card form{display:flex;flex-direction:column;align-items:stretch;}
+.admin-login-card form .login-access-teacher{align-self:flex-end;}
+@media(max-width:640px){.teacher-filter-panel{align-items:stretch;flex-direction:column;}.teacher-filter-form{width:100%;min-width:0;justify-content:flex-end;}.teacher-filter-form select{flex:1;width:auto;max-width:220px;}}
+@media(max-width:1100px){.score-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:900px){.admin-shell{grid-template-columns:215px minmax(0,1fr);}.admin-sidebar{width:215px;padding:20px 12px;}.admin-main{padding:25px 16px 38px;}.admin-head h1{font-size:27px;}}
+@media(max-width:700px){.teacher-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.teacher-info-grid{grid-template-columns:minmax(0,1fr);}.score-project-grid{grid-template-columns:minmax(0,1fr);}.quiz-score-grid{grid-template-columns:minmax(0,1fr);}.quiz-score-head{align-items:flex-start;flex-direction:column;gap:3px;}}
+@media(max-width:640px){.admin-shell{grid-template-columns:minmax(0,1fr);}.admin-sidebar{position:relative;top:auto;width:100%;height:auto;min-height:0;padding:14px 14px 12px;}.admin-brand{padding-bottom:12px;}.admin-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px;}.admin-sidebar nav a{padding:10px 9px;font-size:11px;}.admin-main{padding:20px 12px 32px;}.admin-head{flex-direction:column;align-items:flex-start;gap:12px;}.admin-head h1{font-size:25px;}.admin-main>.panel,.admin-main>section.panel{padding:14px;}.account-panel{padding:18px!important;}.teacher-card{padding:14px;}.teacher-card-head{flex-direction:column;align-items:flex-start;}.teacher-state{max-width:none;}.admin-overview{padding:14px!important;}}
+@media(max-width:390px){.teacher-metrics{gap:7px;}.metric-card{padding:9px;}.teacher-identity h2{font-size:17px;}}
+
+.admin-head-title{display:flex;align-items:flex-start;gap:12px;min-width:0;}
+.admin-head-title>div{min-width:0;}
+.admin-menu-btn{display:none;flex:0 0 auto;align-items:center;justify-content:center;width:38px;height:38px;margin-top:3px;border:0;border-radius:9px;background:#f1e5d8;color:#4b3829;font-size:20px;line-height:1;cursor:pointer;}
+.admin-sidebar-overlay{display:none;}
+.teacher-filter-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin-bottom:15px;padding:15px 18px;}
+.teacher-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:0;}
+.teacher-filter-copy{min-width:0;}
+.teacher-filter-copy strong{display:block;color:#39332d;font-size:14px;}
+.teacher-filter-copy p{margin:4px 0 0;color:var(--admin-muted);font-size:12px;line-height:1.5;}
+.admin-overview-count{display:flex;align-items:baseline;gap:7px;flex:0 0 auto;white-space:nowrap;}
+.admin-overview-count b{font-size:26px;color:#75452c;}
+.teacher-filter-form{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;margin:0;}
+.teacher-filter-form label{flex:0 0 auto;color:#494139;font-size:12px;font-weight:750;}
+.teacher-filter-form select{width:145px;min-width:0;padding:9px 11px;border:1px solid #d8cec2;border-radius:9px;background:#fff;color:#292520;font:inherit;font-size:13px;}
+@media(max-width:900px){
+  .teacher-filter-panel{grid-template-columns:minmax(0,1fr);}
+  .teacher-filter-form{justify-content:flex-end;}
+}
+@media(max-width:640px){
+  .teacher-filter-panel{gap:14px;}
+  .teacher-filter-summary{align-items:flex-start;flex-direction:column;gap:8px;}
+  .teacher-filter-form{width:100%;justify-content:space-between;}
+  .teacher-filter-form select{flex:1;width:auto;max-width:220px;}
+}
+@media(max-width:760px){
+  .admin-shell{display:block;min-height:100vh;}
+  .admin-sidebar{position:fixed;top:0;left:0;bottom:0;align-self:stretch;width:min(290px,86vw);height:100vh;min-height:0;padding:20px 14px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:10px 0 30px rgba(0,0,0,.2);z-index:30;}
+  .admin-sidebar.open{transform:translateX(0);}
+  .admin-sidebar nav{grid-template-columns:1fr;gap:7px;margin-top:18px;padding:0;overflow-y:auto;min-height:0;}
+  .admin-sidebar nav a{padding:12px 11px;font-size:12px;}
+  .admin-main{width:100%;margin-left:0;padding:20px 15px 32px;}
+  .admin-menu-btn{display:inline-flex;}
+  .admin-sidebar-overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25;}
+  .admin-head{flex-direction:column;align-items:flex-start;gap:12px;}
+  .admin-head-title{align-items:flex-start;}
+  .admin-head h1{font-size:25px;}
+}
+
+
+.reflection-panel{margin-top:16px;}
+.reflection-panel>h3{margin:0 0 5px;color:#39332d;font-size:18px;}
+.reflection-group{margin-top:10px;border:1px solid #eee8e0;border-radius:11px;background:#fcfaf8;overflow:hidden;}
+.reflection-group>summary{cursor:pointer;padding:12px 14px;color:#70452d;font-size:13px;font-weight:800;line-height:1.5;}
+.reflection-group[open]>summary{border-bottom:1px solid #eee8e0;}
+.mood-display{display:flex;align-items:center;gap:10px;}
+.mood-emoji{font-size:30px;line-height:1.2;}
+.project-combined-area{margin-top:16px;}
+.combined-project{width:100%;}
+.combined-project-content{display:grid;gap:12px;padding:13px;background:#fff;}
+.project-detail-card{padding:14px;margin:0;}
+.project-detail-card h4,.project-assessment-card h4{margin:0 0 10px;color:#39332d;font-size:14px;}
+.project-assessment-card{min-width:0;padding:14px;border:1px solid #e8dfd5;border-radius:12px;background:#fcfaf7;}
+.project-assessment-card .assessment-head{margin-bottom:10px;}
+.project-assessment-card .assessment-head p{margin:3px 0 0;color:var(--admin-muted);font-size:12px;line-height:1.5;}
+.project-assessment-card .score-editor{padding:0;}
+@media(max-width:700px){.combined-project-content{padding:9px;}.project-assessment-card,.project-detail-card{padding:11px;}}
+
+
+.teacher-filter-controls{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;min-width:0;}
+.activity-admin-panel{margin-top:12px;}
+.activity-admin-group{min-width:0;margin:7px 0 0;border:1px solid #eee8e0;border-radius:9px;background:#fcfaf8;}
+.activity-admin-group>summary{cursor:pointer;padding:10px 12px;color:#70452d;font-size:13px;font-weight:750;line-height:1.45;}
+.activity-admin-group[open]>summary{border-bottom:1px solid #eee8e0;}
+@media(max-width:900px){.teacher-filter-controls{justify-content:flex-end;}}
+@media(max-width:640px){.teacher-filter-controls{width:100%;display:grid;grid-template-columns:1fr;gap:10px;}.teacher-filter-form{width:100%;justify-content:space-between;}.teacher-filter-form select{flex:1;width:auto;max-width:220px;}}
+
+
+.github-demo-note{margin:0 0 18px;padding:12px 14px;border:1px solid #e8dfd5;border-radius:11px;background:#fcfaf7;color:#625c55;font-size:12px;line-height:1.6}
+.teacher-cards{display:grid;gap:14px}
+.demo-empty{padding:24px;text-align:center;color:#756b61;border:1px dashed #d8cec2;border-radius:12px;background:#fff}
+.teacher-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.teacher-code{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:#f1e5d8;color:#75452c;font-weight:800}
+.teacher-identity h2{margin:0;color:#39332d;font-size:18px}
+.teacher-identity p{margin:3px 0 0;color:var(--admin-muted);font-size:11px}
+.teacher-state{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eee9e3;color:#625c55;font-size:11px;font-weight:750}
+.teacher-state.has-data{background:#eaf2ec;color:#315b3d}
+.teacher-state.admin-only{background:#f8f0e3;color:#7a5428}
+.teacher-detail{margin-top:14px;padding:13px;border:1px solid #eee8e0;border-radius:11px;background:#fcfaf8}
+.teacher-detail h3{margin:0 0 8px;color:#39332d;font-size:14px}
+.teacher-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teacher-detail p{margin:5px 0;color:#514940;font-size:12px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.project-demo-list{display:grid;gap:10px;margin-top:12px}
+.project-demo{border:1px solid #e8dfd5;border-radius:10px;background:white;overflow:hidden}
+.project-demo>summary{padding:11px 13px;cursor:pointer;background:#f7f1eb;color:#603d28;font-size:13px;font-weight:800}
+.project-demo-body{padding:12px}
+.project-demo-body details{margin:7px 0;border:1px solid #eee8e0;border-radius:8px}
+.project-demo-body details>summary{padding:9px 11px;color:#70452d;font-size:12px;font-weight:750;cursor:pointer}
+.project-demo-body .detail-body{padding:4px 10px 10px}
+.project-demo-body .score-editor{padding:12px 0 0}
+.admin-back-link{color:#f7eee7;text-decoration:none;font-size:12px}
+@media(max-width:700px){.teacher-detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="admin-page">
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigasi panel pengelola">
+    <div class="admin-brand"><img class="brand-logo" src="assets/logo.png" alt="Logo E-Modul"><div><strong>E-Modul</strong><small>Panel Pengelola</small></div></div>
+    <nav>
+      <a class="active" href="#rekap">▦ <span>Rekap Hasil Guru</span></a>
+      <a href="#akun">⚙ <span>Informasi Pengaturan Akun</span></a>
+      <a href="index.html">↗ <span>Akses Guru</span></a>
+    </nav>
+  </aside>
+  <div class="admin-sidebar-overlay" id="adminSidebarOverlay" aria-hidden="true"></div>
+  <main class="admin-main">
+    <div class="admin-head">
+      <div class="admin-head-title">
+        <button class="admin-menu-btn" id="adminMenuBtn" type="button" aria-label="Buka menu" aria-controls="adminSidebar" aria-expanded="false">☰</button>
+        <div><div class="eyebrow">PANEL PENGELOLA</div><h1>Rekap Hasil Guru</h1><p class="muted">Pratinjau rekap jawaban guru dan penilaian proyek pada browser ini.</p></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-outline" href="index.html">Akses Guru</a></div>
+    </div>
+    <p class="github-demo-note"><strong>Mode GitHub Pages:</strong> halaman ini hanya membaca data lokal dari browser yang sama. Data tidak dikirim ke database dan tidak dapat dilihat dari perangkat atau browser lain.</p>
+    <section class="panel admin-overview" id="rekap">
+      <div><strong>Data aktivitas guru</strong><div class="overview-note">Ringkasan isian yang ditemukan pada penyimpanan browser ini.</div></div>
+      <div class="admin-overview-count"><b id="filledTeacherCount">0</b><span class="muted">dari 10 akun guru memiliki data</span></div>
+    </section>
+    <section class="panel teacher-filter-panel">
+      <div class="teacher-filter-summary"><div class="teacher-filter-copy"><strong>Filter Kode Guru</strong><p>Pilih akun untuk melihat kuis, aktivitas, refleksi, lembar kerja, dan nilai proyek.</p></div></div>
+      <div class="teacher-filter-form"><label for="teacherFilter">Kode Guru</label><select id="teacherFilter"><option value="ALL">Semua Guru</option></select></div>
+    </section>
+    <div class="teacher-cards" id="teacherCards"></div>
+    <section class="panel account-panel" id="akun" style="margin-top:18px">
+      <h2>Pengaturan Akun Pengelola</h2>
+      <p class="muted">Penggantian username dan password tidak tersedia pada GitHub Pages karena halaman statis tidak menjalankan autentikasi server. Fitur ini tetap tersedia pada versi PHP yang dipasang di hosting dengan database.</p>
+    </section>
+    <p class="muted" style="max-width:1500px;margin:14px 2px 0">Skala penilaian setiap aspek adalah 1–4. Nilai akhir dihitung berdasarkan bobot masing-masing aspek. Penilaian demo disimpan pada penyimpanan browser yang sama.</p>
+  </main>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const PROJECTS = ['proyek1','proyek2','proyek3'];
+  const PROJECT_LABELS = ['Proyek 1','Proyek 2','Proyek 3'];
+  const WEIGHTS = [20,20,20,20,10,10];
+  const CRITERIA = ['Kesesuaian produk dengan tujuan','Ketepatan dan kualitas informasi','Desain dan kreativitas','Pemanfaatan teknologi digital','Etika digital dan penggunaan sumber','Kelayakan dan kemudahan penggunaan'];
+  const PROJECT_FIELDS = {nama:'Nama guru',judul:'Judul proyek',tujuan:'Tujuan',permasalahan:'Permasalahan',rancangan:'Rancangan',alat:'Alat dan bahan',langkah:'Langkah kerja',evaluasi:'Evaluasi',refleksi:'Refleksi'};
+  const codeFor = i => `G${i}`;
+  const storageKey = code => `emodul-literasi-digital-seni-tari-${code}`;
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const hasValue = v => {
+    if (v == null) return false;
+    if (typeof v === 'string') return v.trim() !== '';
+    if (typeof v === 'number' || typeof v === 'boolean') return true;
+    if (Array.isArray(v)) return v.some(hasValue);
+    if (typeof v === 'object') return Object.values(v).some(hasValue);
+    return false;
+  };
+  function read(code) {
+    try {
+      const value = JSON.parse(localStorage.getItem(storageKey(code)) || 'null');
+      return value && typeof value === 'object' ? value : {};
+    } catch (_) { return {}; }
+  }
+  function countText(group) {
+    let n = 0;
+    const walk = value => {
+      if (typeof value === 'string') { if (value.trim()) n++; }
+      else if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === 'object') Object.values(value).forEach(walk);
+    };
+    walk(group || {}); return n;
+  }
+  function escLink(value) {
+    try { const url = new URL(value); if (url.protocol === 'https:' || url.protocol === 'http:') return url.href; } catch (_) {}
+    return '';
+  }
+  function renderProject(code, data, projectId, index) {
+    const form = data.projectForms?.[projectId] || {};
+    const score = data.projectScores?.[projectId] || {};
+    const fields = Object.entries(PROJECT_FIELDS).map(([key,label]) => `<div class="response-item"><strong>${safe(label)}</strong><p class="${String(form[key]||'').trim() ? '' : 'response-empty'}">${safe(String(form[key]||'').trim() || 'Belum diisi')}</p></div>`).join('');
+    const url = escLink(form.hasil || '');
+    const selected = Array.isArray(score.scores) ? score.scores : [];
+    const selectRows = CRITERIA.map((criterion,i) => `<label for="score-${code}-${projectId}-${i}">${safe(criterion)} <span>(${WEIGHTS[i]}%)</span></label><select id="score-${code}-${projectId}-${i}" name="score" data-score-index="${i}" required><option value="">Pilih skor</option>${[1,2,3,4].map(n => `<option value="${n}" ${String(selected[i]||'')===String(n)?'selected':''}>${n} · ${['','Perlu bimbingan','Cukup','Baik','Sangat baik'][n]}</option>`).join('')}</select>`).join('');
+    return `<details class="project-demo"><summary>${PROJECT_LABELS[index]} <span style="float:right">${score.total != null ? `Nilai ${safe(score.total)}/100` : 'Belum dinilai'}</span></summary><div class="project-demo-body"><section class="admin-info-card project-detail-card"><h4>A. Isi Lembar Kerja</h4>${fields}</section><section class="admin-info-card project-detail-card" style="margin-top:10px"><h4>B. Tautan Hasil Karya</h4><div class="project-link-row"><div>${url ? `<a href="${safe(url)}" target="_blank" rel="noopener">↗ Buka tautan hasil karya</a>` : '<span>Belum ada tautan hasil karya.</span>'}</div><span>${url ? 'Tautan tersedia' : 'Belum tersedia'}</span></div></section><section class="project-assessment-card" style="margin-top:10px"><div class="assessment-head"><div><h4>C. Penilaian ${PROJECT_LABELS[index]}</h4><p>Isi skor pada setiap aspek rubrik. Nilai akhir dihitung otomatis berdasarkan bobot.</p></div></div><form class="score-editor" data-grade-form data-code="${code}" data-project="${projectId}"><div class="score-grid">${selectRows}</div><label class="field-label" for="note-${code}-${projectId}">Catatan untuk guru</label><textarea id="note-${code}-${projectId}" name="note" rows="3" placeholder="Tuliskan catatan penilaian (opsional)">${safe(score.note||'')}</textarea><button class="btn btn-primary" type="submit">Simpan Nilai ${PROJECT_LABELS[index]}</button><p class="score-current">${score.total != null ? `Nilai tersimpan: ${safe(score.total)}/100` : 'Belum ada nilai tersimpan.'}</p></form></section></div></details>`;
+  }
+  function renderCard(code) {
+    const data = read(code);
+    const projectCount = PROJECTS.filter(id => hasValue(data.projectForms?.[id])).length;
+    const reflectionCount = countText(data.unitReflections) + countText(data.finalReflections);
+    const quizCount = ['unit1','unit2','unit3'].filter(id => data.scores?.[id] && data.scores[id].best != null).length;
+    const assessedCount = PROJECTS.filter(id => data.projectScores?.[id]?.total != null).length;
+    const hasData = hasValue(data) && Object.keys(data).length > 0;
+    const quizHtml = ['unit1','unit2','unit3'].map((id,i) => {
+      const entry = data.scores?.[id];
+      const score = entry?.best;
+      return `<div class="quiz-score-item"><div class="quiz-score-item-top"><span>KB ${i+1}</span><span class="quiz-score-status ${score>=80?'passed':''}">${score==null?'Belum dikerjakan':score>=80?'Tuntas':'Belum tuntas'}</span></div><div>${score==null?'Belum ada nilai':`Nilai terbaik<strong>${safe(score)}/100</strong>`}</div></div>`;
+    }).join('');
+    const activities = ['unit1','unit2','unit3'].map((id,i) => {
+      const entries = data.activityResponses?.[id] || {};
+      const body = Object.entries(entries).map(([key,value]) => `<div class="response-item"><strong>${safe(key.toUpperCase())}</strong><p>${safe(value || 'Belum diisi')}</p></div>`).join('') || '<p class="response-empty">Belum ada jawaban.</p>';
+      return `<details><summary>Aktivitas Belajar KB ${i+1}</summary><div class="detail-body">${body}</div></details>`;
+    }).join('');
+    const reflections = ['unit1','unit2','unit3'].map((id,i) => {
+      const entries = data.unitReflections?.[id] || {};
+      const body = Object.entries(entries).map(([key,value]) => `<div class="response-item"><strong>${safe(key.toUpperCase())}</strong><p>${safe(value || 'Belum diisi')}</p></div>`).join('') || '<p class="response-empty">Belum ada jawaban.</p>';
+      return `<details><summary>Refleksi KB ${i+1}</summary><div class="detail-body">${body}</div></details>`;
+    }).join('');
+    const projectList = PROJECTS.map((id,i) => renderProject(code,data,id,i)).join('');
+    return `<article class="teacher-card" data-teacher-card="${code}"><header class="teacher-card-head"><div class="teacher-identity"><div class="teacher-code">${code}</div><div><h2>${hasData?'Data Guru '+code:'Akun Guru '+code}</h2><p>${hasData?'Data lokal pada browser ini':'Belum ada data pada browser ini'}</p></div></div><div class="teacher-card-actions"><span class="teacher-state ${hasData?'has-data':''}">${hasData?'Memiliki data':'Belum ada data'}</span><button class="btn btn-reset-data" type="button" data-reset-teacher="${code}">↺ Reset data lokal</button></div></header><div class="teacher-metrics"><div class="metric-card"><span>Proyek dengan isian</span><strong>${projectCount} / 3</strong></div><div class="metric-card"><span>Jawaban refleksi</span><strong>${reflectionCount}</strong></div><div class="metric-card"><span>Kuis dengan nilai</span><strong>${quizCount} / 3</strong></div><div class="metric-card"><span>Proyek sudah dinilai</span><strong>${assessedCount} / 3</strong></div></div><div class="teacher-info-grid"><section class="admin-info-card"><h3>Hasil Kuis</h3><div class="quiz-score-grid">${quizHtml}</div></section><section class="admin-info-card"><h3>Aktivitas dan Refleksi</h3>${activities}${reflections}</section></div><section class="assessment-area project-combined-area"><div class="assessment-head"><div><h3>Proyek dan Penilaian</h3><p>Isi LK, tautan hasil karya, dan formulir penilaian proyek.</p></div></div><div class="score-project-grid">${projectList}</div></section></article>`;
+  }
+  function refresh() {
+    const code = $('#teacherFilter').value;
+    const codes = code === 'ALL' ? Array.from({length:10},(_,i)=>codeFor(i+1)) : [code];
+    const all = Array.from({length:10},(_,i)=>read(codeFor(i+1)));
+    $('#filledTeacherCount').textContent = all.filter(d => hasValue(d) && Object.keys(d).length > 0).length;
+    $('#teacherCards').innerHTML = codes.map(renderCard).join('');
+  }
+  for (let i=1;i<=10;i++) {
+    const opt = document.createElement('option'); opt.value = codeFor(i); opt.textContent = codeFor(i); $('#teacherFilter').appendChild(opt);
+  }
+  $('#teacherFilter').addEventListener('change', refresh);
+  $('#teacherCards').addEventListener('submit', event => {
+    const form = event.target.closest('[data-grade-form]'); if (!form) return;
+    event.preventDefault();
+    const code = form.dataset.code, project = form.dataset.project;
+    const selects = [...form.querySelectorAll('[data-score-index]')];
+    if (selects.some(el => !el.value)) { alert('Lengkapi seluruh skor rubrik terlebih dahulu.'); return; }
+    const scores = selects.map(el => Number(el.value));
+    const total = Math.round(scores.reduce((sum,value,i) => sum + (value/4)*WEIGHTS[i],0));
+    const data = read(code); data.projectScores ||= {};
+    data.projectScores[project] = {scores,total,note:form.elements.note.value.trim(),assessed_at:new Date().toISOString()};
+    try { localStorage.setItem(storageKey(code), JSON.stringify(data)); refresh(); }
+    catch (_) { alert('Data tidak dapat disimpan pada browser ini.'); }
+  });
+  $('#teacherCards').addEventListener('click', event => {
+    const button = event.target.closest('[data-reset-teacher]'); if (!button) return;
+    const code = button.dataset.resetTeacher;
+    if (!confirm(`Hapus seluruh data lokal untuk ${code} pada browser ini?`)) return;
+    try { localStorage.removeItem(storageKey(code)); refresh(); }
+    catch (_) { alert('Data tidak dapat dihapus pada browser ini.'); }
+  });
+  const sidebar = $('#adminSidebar'), menu = $('#adminMenuBtn'), overlay = $('#adminSidebarOverlay');
+  const close = () => { sidebar?.classList.remove('open'); overlay?.classList.remove('show'); menu?.setAttribute('aria-expanded','false'); };
+  menu?.addEventListener('click',()=>{sidebar.classList.toggle('open');overlay.classList.toggle('show');menu.setAttribute('aria-expanded',String(sidebar.classList.contains('open')));});
+  overlay?.addEventListener('click',close); document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  refresh();
+})();
+</script>
+</body>
+</html>
